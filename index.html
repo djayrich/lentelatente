@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fffdf9" />
+    <meta name="description" content="Um portfólio de fotografia autoral que observa a luz, os detalhes e as histórias que tantas vezes passam despercebidas. Descubra o olhar de Sofia Mota e imagens onde cada instante guarda algo latente." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_PT" />
+    <meta property="og:url" content="https://lentelatente.com/" />
+    <meta property="og:title" content="Lentelatente — Portfólio de Sofia Mota" />
+    <meta property="og:description" content="Um portfólio de fotografia autoral que observa a luz, os detalhes e as histórias que tantas vezes passam despercebidas. Descubra o olhar de Sofia Mota e imagens onde cada instante guarda algo latente." />
+    <meta property="og:image" content="https://lentelatente.com/assets/social-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logótipo Lentelatente e assinatura de Sofia Mota num fundo escuro." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Lentelatente — Portfólio de Sofia Mota" />
+    <meta name="twitter:description" content="Um portfólio de fotografia autoral que observa a luz, os detalhes e as histórias que tantas vezes passam despercebidas. Descubra o olhar de Sofia Mota e imagens onde cada instante guarda algo latente." />
+    <meta name="twitter:image" content="https://lentelatente.com/assets/social-card.png" />
+    <title>Lentelatente — Portfólio de Sofia Mota</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261216-1" />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/iconoir-icons/iconoir@main/css/iconoir.css" />
+    <link rel="stylesheet" href="styles.css?v=20261216-49" />
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="top-actions">
+        <div class="socials">
+          <a href="https://instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram" title="Instagram"><i class="iconoir-instagram" aria-hidden="true"></i></a>
+          <a href="https://wa.me/" target="_blank" rel="noreferrer" aria-label="WhatsApp" title="WhatsApp"><i class="iconoir-whatsapp" aria-hidden="true"></i></a>
+        </div>
+        <p class="intro-line">Sofia Mota <span class="intro-verb">apresenta</span></p>
+        <div class="display-controls">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ativar tema escuro" title="Alternar tema">
+            <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+            <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg>
+            <svg class="clock-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </button>
+          <button class="lens-toggle" id="lens-toggle" type="button" aria-label="Ativar lupa" aria-pressed="false" title="Ativar lupa">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4"/><path d="m15.5 15.5 5 5"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="identity">
+        <h1 class="wordplay-title" aria-label="Lente, latente"><span aria-hidden="true">L</span><span class="wordplay-paren wordplay-open" aria-hidden="true">(</span><span class="wordplay-at" aria-hidden="true">at</span><span class="wordplay-paren wordplay-close" aria-hidden="true">)</span><span aria-hidden="true">ente</span></h1>
+        <img class="signature" src="assets/Elegant Black Calligraphic Signature.png" alt="Assinatura de Sofia Mota" />
+      </div>
+      <div class="bottomline">
+        <nav class="categories" aria-label="Categorias de fotografia">
+          <button class="category active" data-filter="Todos">Tudo</button>
+        </nav>
+        <div class="gallery-status" id="loading" role="status" aria-live="polite"></div>
+      </div>
+    </header>
+    <main>
+      <section class="gallery" aria-label="Portfólio fotográfico">
+        <div class="mosaic" id="mosaic"></div>
+      </section>
+    </main>
+    <footer class="weather-attribution" id="weather-attribution" hidden>Localização aproximada pelo IP · Tempo por <a href="https://openweathermap.org/" target="_blank" rel="noreferrer">OpenWeather</a></footer>
+      <img class="artist-float" src="assets/autora.png" alt="Retrato da artista Sofia Mota" draggable="false" />
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="Voltar ao topo" title="Voltar ao topo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-7 7 7-7 7 7"/></svg>
+    </button>
+    <dialog class="photo-modal" id="photo-modal" aria-label="Pré-visualização">
+      <button class="modal-close" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg></button>
+      <img class="modal-image" id="modal-image" alt="Fotografia ampliada" />
+    </dialog>
+    <div class="cursor-lens" id="cursor-lens" aria-hidden="true"><div class="cursor-lens-content" id="cursor-lens-content"></div></div>
+    <script src="drive-config.js?v=20261216-4"></script>
+    <script src="script.js?v=20261216-17"></script>
+    <script src="weather-config.js?v=20261216-1"></script>
+    <script src="weather.js?v=20261216-3"></script>
+  </body>
+</html>
