@@ -11,11 +11,23 @@ const atmosphereColors = {
   day: '#a7d6ef', cloudy: '#bdc9d0', rain: '#aeb8bf',
   twilight: '#173b5b', night: '#0c2742',
 };
+const atmosphereInk = {
+  day: '#17364b', cloudy: '#283740', rain: '#273139',
+  twilight: '#f7f4ee', night: '#f7f4ee',
+};
+const atmosphereMuted = {
+  day: '#365b70', cloudy: '#53636b', rain: '#505d64',
+  twilight: '#c1d1dc', night: '#c1d1dc',
+};
 
 function setAtmosphere(state) {
+  const resolvedState = atmosphereColors[state] ? state : 'day';
+  const background = atmosphereColors[resolvedState];
   weatherHeader.dataset.atmosphere = state;
-  document.documentElement.style.setProperty('--atmosphere-color', atmosphereColors[state] || '#fffdf9');
-  if (dynamicModeEnabled) weatherThemeMeta.setAttribute('content', atmosphereColors[state] || '#fffdf9');
+  document.documentElement.style.setProperty('--atmosphere-color', background);
+  document.documentElement.style.setProperty('--atmosphere-ink', atmosphereInk[resolvedState]);
+  document.documentElement.style.setProperty('--atmosphere-muted', atmosphereMuted[resolvedState]);
+  if (dynamicModeEnabled) weatherThemeMeta.setAttribute('content', background);
 }
 
 function setLocalTimeAtmosphere() {
@@ -107,12 +119,15 @@ window.setDynamicColorMode = enabled => {
   dynamicModeEnabled = Boolean(enabled);
   window.clearInterval(weatherRefreshTimer);
   if (dynamicModeEnabled) {
+    setLocalTimeAtmosphere();
     weatherAttribution.hidden = !weatherApiKey;
     updateWeatherAtmosphere();
     weatherRefreshTimer = window.setInterval(updateWeatherAtmosphere, 30 * 60 * 1000);
   } else {
     weatherHeader.removeAttribute('data-atmosphere');
     document.documentElement.style.removeProperty('--atmosphere-color');
+    document.documentElement.style.removeProperty('--atmosphere-ink');
+    document.documentElement.style.removeProperty('--atmosphere-muted');
     weatherAttribution.hidden = true;
   }
 };
