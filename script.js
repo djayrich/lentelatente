@@ -89,8 +89,12 @@ async function fetchDriveFiles(query, fields) {
 function driveImageUrl(fileId) {
   const encodedId = encodeURIComponent(fileId);
   return isProductionHost
-    ? `https://drive.usercontent.google.com/download?id=${encodedId}&export=view`
+    ? `https://drive.google.com/thumbnail?id=${encodedId}&sz=w2000`
     : `/__images/${encodedId}`;
+}
+
+function driveImageFallbackUrl(fileId) {
+  return `https://drive.usercontent.google.com/download?id=${encodeURIComponent(fileId)}&export=view`;
 }
 
 function setGalleryStatus(message, visible = true) {
@@ -170,6 +174,13 @@ function createDriveImage(file) {
   image.alt = file.name;
   image.loading = 'lazy';
   image.decoding = 'async';
+  if (isProductionHost) {
+    image.addEventListener('error', () => {
+      if (image.dataset.triedDriveFallback) return;
+      image.dataset.triedDriveFallback = 'true';
+      image.src = driveImageFallbackUrl(file.id);
+    });
+  }
   return image;
 }
 
